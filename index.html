@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>3D Magic Cube</title>
+    <style>
+        body {
+            background-color: #1a1a1a;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            perspective: 1000px; /* يعطي عمق ثلاثي الأبعاد */
+        }
+
+        .cube {
+            width: 200px;
+            height: 200px;
+            position: relative;
+            transform-style: preserve-3d;
+            animation: rotateCube 10s infinite linear;
+        }
+
+        /* تصميم أوجه المكعب */
+        .face {
+            position: absolute;
+            width: 200px;
+            height: 200px;
+            border: 2px solid white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: Arial;
+            font-size: 40px;
+            font-weight: bold;
+            color: white;
+            opacity: 0.8;
+            box-shadow: 0 0 50px rgba(0, 255, 255, 0.5);
+        }
+
+        /* تحديد مكان كل وجه في الفضاء */
+        .front  { background: rgba(255, 0, 0, 0.5); transform: translateZ(100px); }
+        .back   { background: rgba(0, 255, 0, 0.5); transform: rotateY(180deg) translateZ(100px); }
+        .right  { background: rgba(0, 0, 255, 0.5); transform: rotateY(90deg) translateZ(100px); }
+        .left   { background: rgba(255, 255, 0, 0.5); transform: rotateY(-90deg) translateZ(100px); }
+        .top    { background: rgba(255, 0, 255, 0.5); transform: rotateX(90deg) translateZ(100px); }
+        .bottom { background: rgba(0, 255, 255, 0.5); transform: rotateX(-90deg) translateZ(100px); }
+
+        /* حركة الدوران */
+        @keyframes rotateCube {
+            from { transform: rotateX(0deg) rotateY(0deg); }
+            to { transform: rotateX(360deg) rotateY(360deg); }
+        }
+
+        h1 {
+            position: absolute;
+            top: 20px;
+            color: cyan;
+            font-family: Arial;
+            text-shadow: 0 0 10px cyan;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>3D PROGRAMMING POWER 🚀</h1>
+
+    <div class="cube">
+        <div class="face front">CODE</div>
+        <div class="face back">HTML</div>
+        <div class="face right">CSS</div>
+        <div class="face left">JS</div>
+        <div class="face top">BOSS</div>
+        <div class="face bottom">GAME</div>
+    </div>
+
+</body>
+</html>
